@@ -1,0 +1,346 @@
+/* ==========================================================================
+   Homepage styles (the only stylesheet the page loads).
+
+   Colors and fonts are defined once as variables. Dark mode swaps the
+   variables and nothing else, so a color only ever needs changing here.
+   _config.yml still controls two things:
+     font: "Serif" | "Sans Serif"     -> .font-serif / .font-sans on <html>
+     auto_dark_mode: true | false     -> false adds .no-dark on <html>
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --text: #3d4147;
+  --text-strong: #1b1e22;
+  --muted: #6a6f78;
+  --heading: #043361;
+  --link: #1b6aa5;
+  --link-hover: #043361;
+  --accent: #c62828;                      /* venue names */
+  --accent-soft: rgba(198, 40, 40, 0.08);
+  --border: #e3e6ea;
+  --hover-bg: #f1f5f9;
+
+  --font-body: "Crimson Pro", Georgia, "Times New Roman", serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.no-dark) {
+    color-scheme: dark;
+
+    --bg: #1f2029;
+    --text: #d3d5db;
+    --text-strong: #f2f3f5;
+    --muted: #9a9eaa;
+    --heading: #74c2f1;
+    --link: #74c2f1;
+    --link-hover: #a9dbf8;
+    --accent: #ff8f85;
+    --accent-soft: rgba(255, 143, 133, 0.14);
+    --border: #353846;
+    --hover-bg: #2a2c38;
+  }
+}
+
+/* Crimson Pro runs small, so the serif setting uses a larger base size. */
+html { font-size: 112.5%; -webkit-text-size-adjust: 100%; }
+html.font-sans { font-size: 93.75%; --font-body: var(--font-ui); }
+
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p, ul, ol { margin: 0 0 1rem; }
+p, li { text-wrap: pretty; }
+ul, ol { padding-left: 1.3rem; }
+li { margin: 0.2rem 0; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 0.15em; }
+a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px; }
+
+strong, b { color: var(--text-strong); font-weight: 600; }
+
+img { max-width: 100%; }
+
+/* --------------------------------------------------------------------------
+   Layout: profile sidebar on the left, content on the right
+   -------------------------------------------------------------------------- */
+
+.wrapper {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  column-gap: 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding: 3.5rem 0 2rem;
+  text-align: center;
+}
+
+.content {
+  min-width: 0;
+  padding: 3.5rem 0 3rem;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar
+   -------------------------------------------------------------------------- */
+
+.avatar {
+  display: block;
+  width: 184px;
+  height: 184px;
+  margin: 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.site-name { margin-top: 1.25rem; font-size: 1.6rem; }
+
+.position { margin: 0.5rem 0 0; line-height: 1.35; }
+
+.affiliation,
+.email { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.95rem; }
+
+.affiliation a { color: inherit; }
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.9rem;
+}
+
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  color: var(--heading);
+  font-size: 1.15rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.social a:hover { background: var(--hover-bg); color: var(--link); text-decoration: none; }
+
+/* --------------------------------------------------------------------------
+   Content sections
+   -------------------------------------------------------------------------- */
+
+.content h2 {
+  margin: 2.75rem 0 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.45rem;
+}
+
+.content > h2:first-child { margin-top: 0; }
+
+.content h3 { margin: 1.5rem 0 0.5rem; font-size: 1.05rem; }
+
+/* News: a markdown list tagged {: .news}; each item starts with a **date**. */
+
+.news { margin: 0; padding: 0; list-style: none; }
+
+.news li {
+  position: relative;
+  margin: 0;
+  padding: 0.3rem 0 0.3rem 5.75rem;
+}
+
+.news li > strong:first-child {
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+.news-conf { color: var(--accent); font-weight: 600; }
+
+/* The sans-serif setting has wider digits, so its date column needs more room. */
+html.font-sans .news li { padding-left: 6.75rem; }
+
+/* --------------------------------------------------------------------------
+   Publications and blog posts (_includes/pub-entry.html)
+   -------------------------------------------------------------------------- */
+
+.pub-list { margin: 1.25rem 0 0; padding: 0; list-style: none; }
+
+.pub {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+  margin: 0 0 1.6rem;
+}
+
+.pub:last-child { margin-bottom: 0; }
+.pub--no-thumb { grid-template-columns: minmax(0, 1fr); }
+
+/* Every figure sits in the same white frame and is never cropped. */
+.pub-thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: 6px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.pub-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pub-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.2rem 0.5rem;
+  background: #043361;
+  color: #ffffff;
+  font: 600 0.62rem/1.2 var(--font-ui);
+  letter-spacing: 0.02em;
+  border-radius: 0 0 6px 0;
+}
+
+.pub .pub-title {
+  margin: 0;
+  text-wrap: pretty;
+  color: var(--text-strong);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.pub-title a { color: inherit; }
+.pub-title a:hover { color: var(--link); }
+
+.pub-subtitle { margin-top: 0.1rem; font-size: 0.95rem; line-height: 1.4; }
+
+.pub-authors { margin-top: 0.3rem; font-size: 0.95rem; line-height: 1.4; text-wrap: pretty; }
+
+.pub-venue { margin-top: 0.15rem; color: var(--accent); font-size: 0.95rem; line-height: 1.4; text-wrap: pretty; }
+.pub-venue em { font-weight: 500; }
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--link);
+  font: 500 0.72rem/1.55 var(--font-ui);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.chip:hover {
+  background: var(--hover-bg);
+  border-color: var(--link);
+  color: var(--link-hover);
+  text-decoration: none;
+}
+
+/* A highlight such as "Oral", shown after the links. */
+.pub-note {
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  color: var(--accent);
+  font: 600 0.62rem/1.6 var(--font-ui);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Smaller screens
+   -------------------------------------------------------------------------- */
+
+/* Short windows: let the sidebar scroll with the page so none of it is cut off. */
+@media (max-height: 560px) {
+  .sidebar { position: static; }
+}
+
+/* Tablets and phones: the sidebar becomes a header above the content. */
+@media (max-width: 880px) {
+  .wrapper { display: block; max-width: 680px; padding: 0 1.25rem; }
+  .sidebar { position: static; padding: 2.25rem 0 0; }
+  .avatar { width: 140px; height: 140px; }
+  .content { padding: 2.25rem 0 2.5rem; }
+}
+
+/* Phones: stack each publication and put news dates above their text. */
+@media (max-width: 540px) {
+  .pub { grid-template-columns: minmax(0, 1fr); row-gap: 0.75rem; }
+
+  /* Stacked, the frame hugs its figure instead of keeping a fixed shape. */
+  .pub-thumb { max-width: 320px; aspect-ratio: auto; }
+  .pub-thumb img { width: auto; height: auto; max-height: 200px; margin: 0 auto; }
+
+  .news li,
+  html.font-sans .news li { padding-left: 0; }
+  .news li > strong:first-child { position: static; display: block; font-size: 0.9rem; }
+}
+
+@media print {
+  .wrapper { display: block; max-width: none; padding: 0; }
+  .sidebar { position: static; padding-top: 0; }
+  .content { padding-top: 1.5rem; }
+  .pub { break-inside: avoid; }
+  .social { display: none; }
+}

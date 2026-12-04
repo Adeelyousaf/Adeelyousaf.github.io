@@ -1,128 +1,94 @@
 <!DOCTYPE html>
-<html lang="{{ site.lang | default: "en-US" }}">
+{%- capture html_class -%}
+  {%- if site.font == "Sans Serif" %}font-sans{% else %}font-serif{% endif -%}
+  {%- unless site.auto_dark_mode %} no-dark{% endunless -%}
+{%- endcapture %}
+<html lang="{{ site.lang | default: 'en-US' }}" class="{{ html_class }}">
   <head>
-    <title>{{ site.title }} | {{site.affiliation}}</title>
-
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ site.title }} | {{ site.affiliation }}</title>
     <meta name="description" content="{{ site.description }}">
-    {% if site.keywords %}
+    {%- if site.keywords %}
     <meta name="keywords" content="{{ site.keywords }}">
-    {% endif %}
-    {% if site.canonical %}
-    <link rel="canonical" href="{{ site.canonical }}"/>
-    {% endif %}
+    {%- endif %}
+    {%- if site.canonical %}
+    <link rel="canonical" href="{{ site.canonical }}">
+    {%- endif %}
 
-    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png" />
-    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png" />
-    <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
+    <link rel="icon" media="(prefers-color-scheme:dark)" href="{{ site.favicon_dark }}" type="image/png">
+    <link rel="icon" media="(prefers-color-scheme:light)" href="{{ site.favicon }}" type="image/png">
+    <script src="./assets/js/favicon-switcher.js"></script>
+    {%- unless site.font == "Sans Serif" %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400..700;1,400..700&display=swap">
+    {%- endunless %}
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    
-    {% if site.font == "Sans Serif" %}
-    <link rel="stylesheet" href="./assets/css/font_sans_serif.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/font.css">
-    {% endif %}
-    {% if site.auto_dark_mode %}
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/publications.css">
-    {% else %}
-    <link rel="stylesheet" href="./assets/css/style-no-dark-mode.css">
-    <link rel="stylesheet" href="./assets/css/publications-no-dark-mode.css">
-    {% endif %}
+    <link rel="stylesheet" href="./assets/css/site.css">
   </head>
 
   <body>
     <div class="wrapper">
-      <header>
-        
-        {% if site.avatar %}
-        <a class="image avatar">
-          <img src="{{ site.avatar }}" alt="avatar"
-               style="width:260px; height:auto; border-radius:50%; object-fit:cover;">
-        </a>
-        {% endif %}
+      <header class="sidebar">
+        {%- if site.avatar %}
+        <img class="avatar" src="{{ site.avatar }}" alt="Portrait of {{ site.title }}">
+        {%- endif %}
 
-        <h1 style="margin-top:15px;">{{ site.title }}</h1>
+        <h1 class="site-name">{{ site.title }}</h1>
+        {%- if site.position %}
+        <p class="position">{{ site.position | replace: " | ", "<br>" }}</p>
+        {%- endif %}
+        {%- if site.affiliation %}
+        <p class="affiliation">
+          {%- if site.affiliation_link -%}
+          <a href="{{ site.affiliation_link }}" rel="noopener">{{ site.affiliation }}</a>
+          {%- else -%}
+          {{ site.affiliation }}
+          {%- endif -%}
+        </p>
+        {%- endif %}
+        {%- if site.email %}
+        <p class="email">{{ site.email }}</p>
+        {%- endif %}
 
-        {% if site.position %}
-        <div style="font-size:1.15rem; margin-top:5px;">
-          {{ site.position }}
-        </div>
-        {% endif %}
-
-        {% if site.affiliation %}
-        <div style="margin-top:4px;">
-          <a href="{{ site.affiliation_link }}" rel="noopener">
-            <autocolor>{{ site.affiliation }}</autocolor>
-          </a>
-        </div>
-        {% endif %}
-
-        {% if site.email %}
-        <div style="margin-top:6px;">
-          <email>{{ site.email }}</email>
-        </div>
-        {% endif %}
-
-        <div style="margin-top:18px;" class="social-icons">
-          {% if site.google_scholar %}
-          <a style="margin: 0 8px;" href="{{ site.google_scholar }}">
-            <i class="ai ai-google-scholar" style="font-size:1.3rem"></i>
-          </a>  
-          {% endif %}
-
-          {% if site.cv_link %}
-          <a style="margin: 0 8px;" href="{{ site.cv_link }}">
-            <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-          </a>
-          {% endif %}
-
-          {% if site.github_link %}
-          <a style="margin: 0 8px;" href="{{ site.github_link }}">
-            <i class="fab fa-github" style="font-size:1.25rem;"></i>
-          </a>
-          {% endif %}
-
-          {% if site.linkedin %}
-          <a style="margin: 0 8px;" href="{{ site.linkedin }}">
-            <i class="fab fa-linkedin" style="font-size:1.25rem;"></i>
-          </a>
-          {% endif %}
-
-          {% if site.twitter %}
-          <a style="margin: 0 8px;" href="{{ site.twitter }}">
-            <i class="fab fa-x-twitter" style="font-size:1.25rem;"></i>
-          </a>
-          {% endif %}
-        </div>
-
+        <nav class="social" aria-label="Profiles">
+          {%- if site.google_scholar %}
+          <a href="{{ site.google_scholar }}" aria-label="Google Scholar" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i></a>
+          {%- endif %}
+          {%- if site.cv_link %}
+          <a href="{{ site.cv_link }}" aria-label="Curriculum vitae" title="CV"><i class="ai ai-cv" aria-hidden="true"></i></a>
+          {%- endif %}
+          {%- if site.github_link %}
+          <a href="{{ site.github_link }}" aria-label="GitHub" title="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+          {%- endif %}
+          {%- if site.linkedin %}
+          <a href="{{ site.linkedin }}" aria-label="LinkedIn" title="LinkedIn"><i class="fab fa-linkedin" aria-hidden="true"></i></a>
+          {%- endif %}
+          {%- if site.twitter %}
+          <a href="{{ site.twitter }}" aria-label="X (Twitter)" title="X (Twitter)"><i class="fab fa-x-twitter" aria-hidden="true"></i></a>
+          {%- endif %}
+        </nav>
       </header>
 
-      <section>
+      <main class="content">
         {{ content }}
+        {%- if site.enable_footnote %}
 
-        <br>
-
-        {% if site.enable_footnote %}
-        <p><small>
-          Powered by Jekyll and 
-          <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">
-            Minimal Light
-          </a> theme.
-        </small></p>
-        {% endif %}
-      </section>
-
-      <footer></footer>
+        <footer class="site-footer">
+          Powered by Jekyll and
+          <a href="https://github.com/yaoyao-liu/minimal-light" target="_blank" rel="noopener">Minimal Light</a> theme.
+        </footer>
+        {%- endif %}
+      </main>
     </div>
 
-    <script src="{{ "/assets/js/scale.fix.js" | relative_url }}"></script>
+    <script src="{{ '/assets/js/scale.fix.js' | relative_url }}"></script>
+    {%- if site.google_analytics %}
 
-    {% if site.google_analytics %}
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
       (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
@@ -131,6 +97,6 @@
       ga('create', '{{ site.google_analytics }}', 'auto');
       ga('send', 'pageview');
     </script>
-    {% endif %}
+    {%- endif %}
   </body>
 </html>

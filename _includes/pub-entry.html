@@ -1,0 +1,60 @@
+{%- comment -%}
+  One entry in a publication-style list (papers and blog posts).
+  Included from publications.md and blog.md, which pass the entry as "item".
+  Fields: title, subtitle, authors, conference, conference_short, image, notes,
+          pdf, code, video, huggingface, dataset, page, poster, bibtex, blog
+{%- endcomment -%}
+{%- assign item = include.item -%}
+{%- assign title_link = item.pdf | default: item.blog | default: item.page -%}
+<li class="pub{% unless item.image %} pub--no-thumb{% endunless %}">
+  {%- if item.image %}
+  <div class="pub-thumb">
+    <img src="{{ item.image }}" alt="" loading="lazy">
+    {%- if item.conference_short %}
+    <span class="pub-tag">{{ item.conference_short }}</span>
+    {%- endif %}
+  </div>
+  {%- endif %}
+  <div class="pub-body">
+    <h3 class="pub-title">
+      {%- if title_link %}<a href="{{ title_link }}" target="_blank" rel="noopener">{{ item.title }}</a>{% else %}{{ item.title }}{% endif -%}
+    </h3>
+    {%- if item.subtitle %}
+    <div class="pub-subtitle">{{ item.subtitle }}</div>
+    {%- endif %}
+    <div class="pub-authors">{{ item.authors }}</div>
+    <div class="pub-venue"><em>{{ item.conference }}</em></div>
+    <div class="pub-links">
+      {%- if item.pdf %}
+      <a class="chip" href="{{ item.pdf }}" target="_blank" rel="noopener">PDF</a>
+      {%- endif %}
+      {%- if item.blog %}
+      <a class="chip" href="{{ item.blog }}" target="_blank" rel="noopener">Read Post</a>
+      {%- endif %}
+      {%- if item.code %}
+      <a class="chip" href="{{ item.code }}" target="_blank" rel="noopener">Code</a>
+      {%- endif %}
+      {%- if item.video %}
+      <a class="chip" href="{{ item.video }}" target="_blank" rel="noopener">Video</a>
+      {%- endif %}
+      {%- if item.huggingface %}
+      <a class="chip" href="{{ item.huggingface }}" target="_blank" rel="noopener">HF Model</a>
+      {%- endif %}
+      {%- if item.dataset %}
+      <a class="chip" href="{{ item.dataset }}" target="_blank" rel="noopener">HF Dataset</a>
+      {%- endif %}
+      {%- if item.page %}
+      <a class="chip" href="{{ item.page }}" target="_blank" rel="noopener">Project Page</a>
+      {%- endif %}
+      {%- if item.poster %}
+      <a class="chip" href="{{ item.poster }}" target="_blank" rel="noopener">Poster</a>
+      {%- endif %}
+      {%- if item.bibtex %}
+      <a class="chip" href="{{ item.bibtex }}" target="_blank" rel="noopener">BibTeX</a>
+      {%- endif %}
+      {%- if item.notes %}
+      <span class="pub-note">{{ item.notes }}</span>
+      {%- endif %}
+    </div>
+  </div>
+</li>
