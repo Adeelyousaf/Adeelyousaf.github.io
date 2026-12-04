@@ -1,4 +1,16 @@
 main:
+  - title: "Safe in Its Own Words: Self-Guided Safety Alignment for Multimodal Reasoning Models"
+    authors: "Adeel Yousaf, Souradip Chakraborty, Mubarak Shah, Amrit Singh Bedi"
+    conference: "Conference on Neural Information Processing Systems (NeurIPS), 2026"
+    conference_short: "NeurIPS"
+    image: "assets/img/sgsa-neurips26.png"
+    pdf: "https://arxiv.org/abs/2611.40302"
+    page: "https://adeelyousaf.github.io/SGSA_NeurIPS26_Project_Page/"
+    video: "https://www.youtube.com/watch?v=0joQ7MpIAq0"
+    dataset: "https://huggingface.co/datasets/Adeely93/SGSA-LLaVA-CoT"
+    poster: "https://adeelyousaf.github.io/SGSA_NeurIPS26_Project_Page/static/pdfs/poster.pdf"
+
+
   - title: "The Illusion of High Utility in Safety Alignment of Text-to-Image Diffusion Models"
     authors: "Adeel Yousaf, Soumik Ghosh, James Beetham, Amrit Singh Bedi, Mubarak Shah"
     conference: "European Conference on Computer Vision (ECCV), 2026"
