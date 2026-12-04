@@ -1,0 +1,9 @@
+# Blog posts, newest first. Uses the same fields as _data/publications.yml,
+# plus `subtitle` and `blog` (the link to the post).
+- title: "Can Weight-Space Edits Replace Safety Fine-Tuning?"
+  subtitle: "On the Safety Implications of Weight-Space Programming for Multimodal LLMs"
+  authors: "Adeel Yousaf, Utsav Singh, Jivjot Singh, Anirudh Narayan Devanathan, Gabriel Garcia, Mubarak Shah, Amrit Singh Bedi"
+  conference: "SafeRR AI Lab Blog, December 2026"
+  conference_short: "Blog"
+  image: "assets/img/wsp-blog.png"
+  blog: "https://amrit-singh-bedi.github.io/blog-safety-alignment.html"

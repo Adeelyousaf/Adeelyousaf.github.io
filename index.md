@@ -18,6 +18,7 @@ I have also worked on funded research projects from DARPA and IARPA, spanning sa
 
 ## News
 
+- **Dec. 2026** New blog post: [Can Weight-Space Edits Replace Safety Fine-Tuning?](https://amrit-singh-bedi.github.io/blog-safety-alignment.html)
 - **Oct. 2026** Paper accepted to <span class="news-conf">NeurIPS 2026</span>.
 - **Jul. 2026** Served as a reviewer for the [Trustworthy AI for Good (AI4GOOD)](https://trustworthy-ai-for-good.github.io/icml-2026.html) Workshop at <span class="news-conf">ICML 2026</span>.
 - **Jun. 2026** Paper accepted to <span class="news-conf">ECCV 2026</span>.
@@ -29,5 +30,7 @@ I have also worked on funded research projects from DARPA and IARPA, spanning sa
 {: .news}
 
 {% include_relative _includes/publications.md %}
+
+{% include_relative _includes/blog.md %}
 
 {% include_relative _includes/services.md %}
