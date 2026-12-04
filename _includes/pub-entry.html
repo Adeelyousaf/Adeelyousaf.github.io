@@ -3,9 +3,11 @@
   Included from publications.md and blog.md, which pass the entry as "item".
   Fields: title, subtitle, authors, conference, conference_short, image, notes,
           pdf, code, video, huggingface, dataset, page, poster, bibtex, blog
+  The site owner's name (title in _config.yml) is shown in bold in the authors.
 {%- endcomment -%}
 {%- assign item = include.item -%}
 {%- assign title_link = item.pdf | default: item.blog | default: item.page -%}
+{%- capture own_name -%}<strong>{{ site.title }}</strong>{%- endcapture -%}
 <li class="pub{% unless item.image %} pub--no-thumb{% endunless %}">
   {%- if item.image %}
   <div class="pub-thumb">
@@ -22,7 +24,7 @@
     {%- if item.subtitle %}
     <div class="pub-subtitle">{{ item.subtitle }}</div>
     {%- endif %}
-    <div class="pub-authors">{{ item.authors }}</div>
+    <div class="pub-authors">{{ item.authors | replace: site.title, own_name }}</div>
     <div class="pub-venue"><em>{{ item.conference }}</em></div>
     <div class="pub-links">
       {%- if item.pdf %}
